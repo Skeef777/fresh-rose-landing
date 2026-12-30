@@ -1,0 +1,488 @@
+/* ===== Переменные: цвета из макета Figma ===== */
+:root {
+  --bg: #f8f5ee;
+  --white: #ffffff;
+  --text: #1f1e1b;
+  --text-light: #5f5e58;
+  --green: #546b51;
+  --green-dark: #41543f;
+  --green-light: #eaeee6;
+  --pink: #f3e5e5;
+  --radius: 16px;
+}
+
+/* ===== Общие стили ===== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px; /* чтобы шапка не закрывала заголовок секции */
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin-bottom: 24px;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.section {
+  padding: 48px 0;
+}
+
+.section-white {
+  background: var(--white);
+}
+
+/* Подпись с чёрточкой над заголовком */
+.label {
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.label::before {
+  content: "— ";
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* ===== Кнопки ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 20px;
+  border-radius: 24px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.btn-main {
+  color: var(--white);
+  background: var(--green);
+}
+
+.btn-main:hover {
+  color: var(--white);
+  background: var(--green-dark);
+}
+
+.btn-line {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--white);
+}
+
+.btn-line:hover {
+  color: var(--white);
+  background: var(--green);
+}
+
+.btn-light-green {
+  color: var(--green-dark);
+  background: var(--white);
+}
+
+.btn-light-green:hover {
+  color: var(--green-dark);
+  background: var(--green-light);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* ===== Шапка ===== */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.logo:hover {
+  color: var(--green-dark);
+}
+
+.nav-link {
+  padding: 10px 0;
+  color: var(--text);
+}
+
+.nav-link:hover {
+  color: var(--green);
+}
+
+.nav-phone {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.nav-phone:hover {
+  color: var(--green);
+}
+
+/* ===== Первый экран ===== */
+.hero {
+  padding: 40px 0;
+}
+
+.hero-desc {
+  margin: 16px 0 24px;
+  color: var(--text-light);
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.trust li::before,
+.check-list li::before {
+  content: "✓ ";
+  font-weight: 600;
+  color: var(--green);
+}
+
+/* ===== Выгоды и гарантии ===== */
+.box {
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.box h3,
+.guarantee h3 {
+  margin: 16px 0 8px;
+}
+
+.box p,
+.guarantee p,
+.steps p {
+  margin-bottom: 0;
+  color: var(--text-light);
+}
+
+/* ===== Шаги: номер ставит счётчик CSS ===== */
+.steps {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  font-weight: 600;
+  color: var(--white);
+  background: var(--green);
+}
+
+/* ===== CTA-баннер ===== */
+.banner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 20px;
+  border-radius: var(--radius);
+  color: var(--white);
+  background: var(--green);
+}
+
+.banner h2 {
+  margin-bottom: 8px;
+}
+
+.banner p {
+  margin-bottom: 0;
+}
+
+/* ===== О студии ===== */
+.about {
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--green-light);
+}
+
+/* ===== Отзывы ===== */
+.review {
+  margin: 0;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.review figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.875rem;
+}
+
+.avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-weight: 600;
+  background: var(--pink);
+}
+
+.stars {
+  margin: 12px 0 4px;
+  letter-spacing: 0.1em;
+  color: var(--green);
+}
+
+.review blockquote {
+  margin: 0;
+}
+
+.note {
+  margin: 16px 0 0;
+  font-size: 0.875rem;
+  color: var(--text-light);
+}
+
+/* ===== Цены ===== */
+.tariff {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--white);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.tariff-main {
+  border-color: var(--green);
+}
+
+.badge-top {
+  margin: 0;
+  padding: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+  color: var(--white);
+  background: var(--green);
+}
+
+.tariff-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 7 / 5;
+  object-fit: cover;
+}
+
+.tariff-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.check-list {
+  margin-bottom: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Кнопки всех карточек на одной линии */
+.tariff .btn {
+  margin-top: auto;
+}
+
+/* ===== Вопросы и ответы ===== */
+.accordion {
+  --bs-accordion-border-radius: 16px;
+  --bs-accordion-inner-border-radius: 15px;
+  --bs-accordion-border-color: #d9d8d0;
+  --bs-accordion-active-color: var(--text);
+  --bs-accordion-active-bg: var(--green-light);
+}
+
+.accordion-button {
+  font-weight: 500;
+}
+
+/* ===== Контакты и форма ===== */
+.order {
+  padding: 24px 16px;
+  border-radius: var(--radius);
+  background: var(--pink);
+}
+
+.contacts dt {
+  font-weight: 600;
+}
+
+.contacts dd {
+  margin-bottom: 12px;
+}
+
+.contacts a {
+  display: inline-block;
+  padding: 10px 0;
+  margin: -10px 0;
+  color: var(--text);
+}
+
+.order-form {
+  margin: 0;
+  padding: 8px 8px 24px;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.form-control,
+.form-select {
+  min-height: 48px;
+}
+
+.form-control::placeholder {
+  color: #6b6a64;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-light);
+}
+
+.form-check-input {
+  border-color: var(--text-light);
+}
+
+.form-check-input:checked {
+  border-color: var(--green);
+  background-color: var(--green);
+}
+
+.form-check-label a {
+  color: var(--green-dark);
+}
+
+/* ===== Подвал ===== */
+.footer {
+  padding: 32px 0;
+  font-size: 0.875rem;
+  color: var(--white);
+  background: var(--green);
+}
+
+.footer p {
+  margin-bottom: 8px;
+}
+
+.footer a,
+.logo-light {
+  color: var(--white);
+}
+
+.footer a:focus-visible,
+.banner a:focus-visible {
+  outline-color: var(--white);
+}
+
+/* ===== Планшет: от 768px ===== */
+@media (min-width: 768px) {
+  .banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px;
+  }
+
+  .banner .btn {
+    flex-shrink: 0;
+  }
+
+  .about,
+  .order {
+    padding: 32px;
+  }
+
+  .order-form {
+    padding: 16px 16px 32px;
+  }
+}
+
+/* ===== Компьютер: от 992px ===== */
+@media (min-width: 992px) {
+  h1 {
+    font-size: 3rem;
+  }
+
+  .hero,
+  .section {
+    padding: 80px 0;
+  }
+
+  .navbar {
+    padding: 18px 0;
+  }
+
+  .nav-link {
+    font-size: 0.875rem;
+  }
+
+  .navbar-nav {
+    gap: 12px;
+  }
+}
